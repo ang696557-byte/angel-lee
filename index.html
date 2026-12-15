@@ -175,11 +175,11 @@
             z-index: 80; pointer-events: none;
         }
 
-        /* 左侧作品文字信息区 */
+        /* 左侧作品文字信息区（加宽以舒适容纳约 100 字简介与学术标签） */
         .info-panel {
             position: fixed; left: 6.5vw; top: 50%;
             transform: translateY(-50%);
-            width: 29vw; max-width: 430px;
+            width: 31vw; max-width: 470px;
             z-index: 70;
         }
         .info-id {
@@ -197,25 +197,38 @@
             font-size: 11px; letter-spacing: 2.5px; color: #00ffff;
             border: none; padding: 0; margin: 0 0 20px 0;
         }
-        /* 第四行：白色字简介，字号放大更清晰 */
+        /* 第四行：白色字简介，字号放大，适配约 100 字词段落阅读 */
         .info-desc {
-            font-size: clamp(15px, 1.15vw, 18px); line-height: 1.85;
+            font-size: clamp(14.5px, 1.08vw, 17px); line-height: 1.85;
             color: rgba(255,255,255,0.88);
             font-weight: 300; margin: 0;
+            letter-spacing: 0.4px;
+            word-break: break-word;
+        }
+        /* 空一行后的灰色学术词汇 # 小标题 */
+        .info-academic {
+            margin-top: 1.35em;
+            font-family: 'Space Mono', 'Noto Sans SC', monospace;
+            font-size: clamp(12px, 0.9vw, 13.5px);
+            line-height: 1.6;
+            letter-spacing: 0.8px;
+            color: rgba(255, 255, 255, 0.44);
+            font-weight: 400;
         }
 
-        .info-animate {
-            animation: infoPop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+        /* 自然显现动画：无位移抖动，纯粹平滑渐显 */
+        .info-fade-in {
+            animation: infoNaturalFade 0.42s ease forwards;
         }
-        @keyframes infoPop {
-            0% { opacity: 0; transform: translateY(14px); }
-            100% { opacity: 1; transform: translateY(0); }
+        @keyframes infoNaturalFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
 
         /* 右侧三层建筑地板 + 立体全息投影舞台 */
         .floors-stage {
             position: fixed; right: 0; top: 0;
-            width: 66vw; height: 100vh;
+            width: 64vw; height: 100vh;
             perspective: 1100px;
             perspective-origin: 50% 42%;
             pointer-events: none;
@@ -376,9 +389,9 @@
         /* 移动端基础适配 */
         @media (max-width: 900px) {
             #trigger-zone { padding-left: 8vw; }
-            .info-panel { width: 84vw; left: 8vw; top: 22%; }
-            .floors-stage { width: 100vw; perspective-origin: 50% 60%; }
-            .floor-unit { width: 72vw; height: 16vh; top: 68%; }
+            .info-panel { width: 84vw; left: 8vw; top: 24%; }
+            .floors-stage { width: 100vw; perspective-origin: 50% 62%; }
+            .floor-unit { width: 72vw; height: 16vh; top: 70%; }
             .holo-projection { width: 68vw; }
         }
     </style>
@@ -416,8 +429,10 @@
             <h1 class="info-title" id="info-title">方寸之间</h1>
             <!-- 【第三行：无方框荧光绿英文/分类文字】 -->
             <div class="info-tag" id="info-tag">WING CHUN / ROOTS</div>
-            <!-- 【第四行：白色字作品简介】 -->
-            <p class="info-desc" id="info-desc">身体是第一个容器。在木人桩的敲击声中，我建立了自己的坐标系。</p>
+            <!-- 【第四行：白色字作品简介（可填写约 100 字词）】 -->
+            <p class="info-desc" id="info-desc"></p>
+            <!-- 【第五行：空一行后的灰色学术词汇 # 小标题】 -->
+            <div class="info-academic" id="info-academic"></div>
         </div>
 
         <div class="floors-stage" id="floors-stage"></div>
@@ -447,16 +462,19 @@
                 // 【2. 第三行：无方框荧光绿文字位置】直接修改双引号内的文字：
                 tag: "WING CHUN / ROOTS",
 
-                // 【3. 第四行：白色字简介位置】直接修改双引号内的文字：
-                desc: "身体是第一个容器。在木人桩的敲击声中，我建立了自己的坐标系。",
+                // 【3. 第四行：白色字简介位置（预留约 100 字词空间）】直接修改双引号内的文字：
+                desc: "身体是第一个容器。在木人桩的敲击声与寸劲的收放之间，我以身体为尺度丈量空间边界，将传统武术的力学结构转译为可感知的当代空间秩序与交互节奏，在此填写约一百字的项目核心论述。",
 
-                // 【4. 全息投影图片 / 视频上传位置】
+                // 【4. 第五行：空一行后的灰色学术词汇 # 小标题位置】直接修改双引号内的文字：
+                academicTag: "# Embodied Cognition  # Spatial Phenomenology  # Kinaesthetics",
+
+                // 【5. 全息投影图片 / 视频上传位置】
                 // 如果投影放【图片】，把图片路径填在下面（支持 .jpg / .png / .gif / .webp）：
                 holoImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
                 // 如果投影放【视频】，把视频路径填在下面（支持 .mp4 / .webm，如 "videos/demo1.mp4"；如果只放图片，这里保持 "" 留空）：
                 holoVideo: "",
 
-                // 【5. 点击全息投影打开的新网页位置】
+                // 【6. 点击全息投影打开的新网页位置】
                 // 把你做好的作品介绍网页文件名（如 "project-01.html"）或网址填在下面：
                 projectPageUrl: "project-01.html",
                 // 是否在新浏览器标签页打开？（true = 新标签页打开，false = 当前页面直接跳转）
@@ -474,14 +492,17 @@
                 // 【2. 第三行：无方框荧光绿文字位置】直接修改双引号内的文字：
                 tag: "FLOW / HIP-HOP",
 
-                // 【3. 第四行：白色字简介位置】直接修改双引号内的文字：
-                desc: "打破规矩的瞬间。加州的阳光穿透了黑白电视的雪花。",
+                // 【3. 第四行：白色字简介位置（预留约 100 字词空间）】直接修改双引号内的文字：
+                desc: "打破规矩的瞬间。加州的阳光穿透了黑白电视的雪花，在低频鼓点与切分节拍的碰撞中，探索街头亚文化如何解构主流视觉语法，重构自由流动的叙事张力，在此填写约一百字的项目核心论述。",
 
-                // 【4. 全息投影图片 / 视频上传位置】
+                // 【4. 第五行：空一行后的灰色学术词汇 # 小标题位置】直接修改双引号内的文字：
+                academicTag: "# Subcultural Semiotics  # Algorithmic Rhythm  # Visual Syncopation",
+
+                // 【5. 全息投影图片 / 视频上传位置】
                 holoImage: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=80",
                 holoVideo: "",
 
-                // 【5. 点击全息投影打开的新网页位置】
+                // 【6. 点击全息投影打开的新网页位置】
                 projectPageUrl: "project-02.html",
                 openInNewTab: true
             },
@@ -497,14 +518,17 @@
                 // 【2. 第三行：无方框荧光绿文字位置】直接修改双引号内的文字：
                 tag: "VOID / PISCES",
 
-                // 【3. 第四行：白色字简介位置】直接修改双引号内的文字：
-                desc: "重力的消亡。在 Trip-hop 的低频与霓虹中，我构建了悬浮的舞台。",
+                // 【3. 第四行：白色字简介位置（预留约 100 字词空间）】直接修改双引号内的文字：
+                desc: "重力的消亡。在 Trip-hop 的迷幻低频与冷冽霓虹光弦之中，剥离物理空间的重力束缚，探讨数字虚拟场域中的精神漫游与超现实感官沉浸体验，在此填写约一百字的项目核心论述。",
 
-                // 【4. 全息投影图片 / 视频上传位置】
+                // 【4. 第五行：空一行后的灰色学术词汇 # 小标题位置】直接修改双引号内的文字：
+                academicTag: "# Hyperreality  # Liminal Space  # Affective Computing",
+
+                // 【5. 全息投影图片 / 视频上传位置】
                 holoImage: "https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&w=1000&q=80",
                 holoVideo: "",
 
-                // 【5. 点击全息投影打开的新网页位置】
+                // 【6. 点击全息投影打开的新网页位置】
                 projectPageUrl: "project-03.html",
                 openInNewTab: true
             }
@@ -775,10 +799,12 @@
             document.getElementById('info-title').textContent = item.title;
             document.getElementById('info-tag').textContent = item.tag;
             document.getElementById('info-desc').textContent = item.desc;
+            document.getElementById('info-academic').textContent = item.academicTag || '';
 
-            panel.classList.remove('info-animate');
+            // 自然显现（仅柔和透明度渐显，无位移振动）
+            panel.classList.remove('info-fade-in');
             void panel.offsetWidth;
-            panel.classList.add('info-animate');
+            panel.classList.add('info-fade-in');
         }
 
         function renderFloorsLoop() {
