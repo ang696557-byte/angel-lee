@@ -190,12 +190,16 @@
         .info-title {
             font-size: clamp(28px, 2.6vw, 40px); font-weight: 300;
             letter-spacing: 3px; color: #ffffff; margin: 0 0 14px 0;
+            overflow-wrap: break-word; word-break: normal;
+
         }
         /* 第三行：无方框纯文字区，保留荧光青绿 */
         .info-tag {
             display: block; font-family: 'Syncopate', sans-serif;
             font-size: 11px; letter-spacing: 2.5px; color: #00ffff;
             border: none; padding: 0; margin: 0 0 20px 0;
+            overflow-wrap: break-word; word-break: normal;
+
         }
         /* 第四行：白色字简介，字号放大，适配约 100 字词段落阅读 */
         .info-desc {
@@ -450,13 +454,12 @@
            2. 修改文字时，请保留英文双引号 ""，把引号里面的文字替换成你的内容即可。
            3. 点击右侧地板上方的【全息投影】是进入该作品独立网页的唯一入口。
            ========================================================================= */
-        const FLOORS_DATA = [
-            // ==================== 【第 1 层楼（白色地板）】 ====================
+                     const FLOORS_DATA = [
+            // =========================================================================
+            // 第 1 层楼 (底层 - 白色地板)
+            // =========================================================================
             {
-                color: "white", // 地板颜色：white（白色），请勿修改
-
-                // 【1. 楼层编号与作品主标题位置】直接修改双引号内的文字：
-                 id: "01",
+                id: "01",
                 theme: "white",
                 color: "white",
                 // 【1. 填写标题与简介文字】
@@ -474,58 +477,52 @@
                 openInNewTab: true
             },
 
-            // ==================== 【第 2 层楼（蓝色地板）】 ====================
+            // =========================================================================
+            // 第 2 层楼 (中层 - 蓝色地板)
+            // =========================================================================
             {
-                color: "blue", // 地板颜色：blue（蓝色），请勿修改
-
-                // 【1. 楼层编号与作品主标题位置】直接修改双引号内的文字：
                 id: "02",
-                title: "西岸律动",
+                theme: "blue",
+                color: "blue",
+                // 【1. 填写标题与简介文字】
+                title: "One vs. Ten",
+                tag: "Soft Finger Exoskeleton & Asymmetric Rehabilitation Game",
+                desc: "Designed for patients recovering from finger joint injuries, this soft assistive finger cot draws inspiration from keyboard dome-switch buckling mechanics. Its compliant interior distributes joint stress, while its structured exterior amplifies fingertip force, dexterity, and precision. Paired with an asymmetric \"One vs. Ten\" game—where one assisted finger challenges ten unassisted ones—it turns tedious rehabilitation into engaging play while quantifying recovery efficacy.",
+                academicTag: "#AssistiveTech #SoftRobotics #SeriousGames #GamifiedRehab #BucklingMechanics",
 
-                // 【2. 第三行：无方框荧光绿文字位置】直接修改双引号内的文字：
-                tag: "FLOW / HIP-HOP",
-
-                // 【3. 第四行：白色字简介位置（预留约 100 字词空间）】直接修改双引号内的文字：
-                desc: "打破规矩的瞬间。加州的阳光穿透了黑白电视的雪花，在低频鼓点与切分节拍的碰撞中，探索街头亚文化如何解构主流视觉语法，重构自由流动的叙事张力，在此填写约一百字的项目核心论述。",
-
-                // 【4. 第五行：空一行后的灰色学术词汇 # 小标题位置】直接修改双引号内的文字：
-                academicTag: "# Subcultural Semiotics  # Algorithmic Rhythm  # Visual Syncopation",
-
-                // 【5. 全息投影图片 / 视频上传位置】
-                holoImage: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=80",
+                // 【2. 上传全息投影图片或视频】
+                holoImage: "",
                 holoVideo: "",
 
-                // 【6. 点击全息投影打开的新网页位置】
+                // 【3. 设置点击投影打开的新介绍网页】
                 projectPageUrl: "project-02.html",
                 openInNewTab: true
             },
 
-            // ==================== 【第 3 层楼（红色地板）】 ====================
+            // =========================================================================
+            // 第 3 层楼 (顶层 - 红色地板)
+            // =========================================================================
             {
-                color: "red", // 地板颜色：red（红色），请勿修改
-
-                // 【1. 楼层编号与作品主标题位置】直接修改双引号内的文字：
                 id: "03",
-                title: "神游太虚",
+                theme: "red",
+                color: "red",
+                // 【1. 填写标题与简介文字】
+                title: "Wing Chun Sonar",
+                tag: "Martial Arts Sonification & Deep-Sea VR Exploration",
+                desc: "A VR experience translating Wing Chun’s explosive \"inch-power\" into deep-sea sonar exploration. By mapping acoustic features from classic kung fu cinema onto real-time motion-captured movements, every punch emits sonar pulses that illuminate and generate 3D point-cloud terrains in a dark virtual abyss. Shifting Wing Chun from external combat to inward somatic awareness, it lets users experience how physical force is gathered, focused, and released through cross-modal synesthesia.",
+                academicTag: "#VirtualReality #MotionCapture #MovementSonification #EmbodiedInteraction #PointCloud",
 
-                // 【2. 第三行：无方框荧光绿文字位置】直接修改双引号内的文字：
-                tag: "VOID / PISCES",
-
-                // 【3. 第四行：白色字简介位置（预留约 100 字词空间）】直接修改双引号内的文字：
-                desc: "重力的消亡。在 Trip-hop 的迷幻低频与冷冽霓虹光弦之中，剥离物理空间的重力束缚，探讨数字虚拟场域中的精神漫游与超现实感官沉浸体验，在此填写约一百字的项目核心论述。",
-
-                // 【4. 第五行：空一行后的灰色学术词汇 # 小标题位置】直接修改双引号内的文字：
-                academicTag: "# Hyperreality  # Liminal Space  # Affective Computing",
-
-                // 【5. 全息投影图片 / 视频上传位置】
-                holoImage: "https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&w=1000&q=80",
+                // 【2. 上传全息投影图片或视频】
+                holoImage: "",
                 holoVideo: "",
 
-                // 【6. 点击全息投影打开的新网页位置】
+                // 【3. 设置点击投影打开的新介绍网页】
                 projectPageUrl: "project-03.html",
                 openInNewTab: true
             }
         ];
+
+
 
         /* =========================================================================
            以下为网页核心交互与视觉渲染引擎（无需修改）
